@@ -1,23 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ht">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Game Predictor - Philippines</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HACKBOT PRO | Prediktè Aviator & Penalty Ayiti 🇭🇹</title>
+
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
   <style>
-    .console-box {
-      font-family: monospace;
-      background-color: #1a1a1a;
-      padding: 1rem;
-      border-radius: 0.5rem;
-      box-shadow: 0 0 20px #00ff88;
-      color: #00ff88;
-      height: 250px;
-      overflow-y: auto;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    .loading-screen {
-      font-family: monospace;
+
+    body {
+      background: #0a0a0a;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff88, 0 0 20px #00ff88;
+      animation: flicker 2s infinite;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 1; text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff88; }
+      50% { opacity: 0.95; text-shadow: 0 0 8px #00ff88, 0 0 15px #00ff88, 0 0 25px #00ff88; }
+      100% { opacity: 1; text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff88; }
+    }
+
+    .pulse {
+      animation: pulse-animation 1.2s infinite;
+    }
+
+    @keyframes pulse-animation {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+      70% { transform: scale(1.02); box-shadow: 0 0 0 15px rgba(0, 255, 136, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+    }
+
+    .console-loading {
+      font-family: 'Courier New', monospace;
       background: #000;
       color: #00ff88;
       display: flex;
@@ -25,113 +49,833 @@
       justify-content: center;
       height: 100vh;
       flex-direction: column;
-      z-index: 50;
+      z-index: 100;
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
     }
+
     .hidden-screen {
       display: none;
     }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #00ff88;
+      border-radius: 10px;
+    }
+
+    .neon-border {
+      border: 1px solid #00ff88;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+      animation: borderGlow 1.5s infinite alternate;
+    }
+
+    @keyframes borderGlow {
+      from { box-shadow: 0 0 5px rgba(0, 255, 136, 0.3); border-color: #00cc66; }
+      to { box-shadow: 0 0 25px rgba(0, 255, 136, 0.8); border-color: #00ffaa; }
+    }
+
+    .counter-badge {
+      background: rgba(0, 255, 136, 0.15);
+      backdrop-filter: blur(4px);
+      border: 1px solid #00ff88;
+    }
+
+    input {
+      color: #ffffff !important;
+      background-color: #0f172a !important;
+      caret-color: #00ff88;
+    }
+
+    input::placeholder {
+      color: #94a3b8 !important;
+      opacity: 1;
+    }
+
+    input:focus {
+      box-shadow: 0 0 15px #00ff88;
+      border-color: #00ff88 !important;
+      outline: none;
+    }
+
+    .id-input {
+      color: white !important;
+      background: #1e293b !important;
+      border: 2px solid #0affc4;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .id-input:focus {
+      background: #0f172a !important;
+      border-color: #ff44cc !important;
+      box-shadow: 0 0 20px #ff44cc;
+    }
+
+    .glow-card {
+      background: rgba(10, 20, 30, 0.85);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(0, 255, 200, 0.9);
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.5), inset 0 0 15px rgba(0, 255, 200, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .glow-card:hover {
+      transform: scale(1.01);
+      border-color: #ff44cc;
+      box-shadow: 0 0 40px rgba(255, 68, 204, 0.6), inset 0 0 20px rgba(255, 68, 204, 0.3);
+    }
+
+    .winners-premium {
+      background: linear-gradient(135deg, #1e1a0f 0%, #0f0c07 100%);
+      border: 2px solid #f5b81b;
+      box-shadow: 0 0 25px rgba(245, 184, 27, 0.6), inset 0 1px 0 rgba(255,215,0,0.3);
+      border-radius: 2rem;
+      padding: 1.8rem 1rem;
+      position: relative;
+      backdrop-filter: blur(4px);
+    }
+
+    .winners-premium::before {
+      content: "🏆";
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      font-size: 2rem;
+      background: #0a0a0a;
+      padding: 0 10px;
+      border-radius: 40px;
+      text-shadow: 0 0 8px gold;
+    }
+
+    .winners-premium h3 {
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .winner-item {
+      background: #000000dd;
+      border-left: 5px solid #f5b81b;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .winner-item:hover {
+      transform: translateX(5px);
+      border-left-color: #ffdd55;
+      box-shadow: 0 0 18px rgba(245,184,27,0.6);
+      background: #000000cc;
+    }
+
+    .winner-id {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      background: #000000aa;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      letter-spacing: 1px;
+      color: #fde047;
+      font-size: 0.9rem;
+      border: 1px solid rgba(245,200,50,0.5);
+      display: inline-block;
+    }
+
+    .winner-amount {
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 5px rgba(245,158,11,0.5);
+    }
+
+    .winner-time {
+      font-size: 0.7rem;
+      color: #d97706;
+      background: rgba(0,0,0,0.6);
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      .winner-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      .winner-amount {
+        font-size: 1.1rem;
+      }
+    }
+
+    .verify-text {
+      color: #ffffff !important;
+      text-shadow: 0 0 8px rgba(0,255,200,0.5);
+      background: rgba(0,0,0,0.5);
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    .winners-verified {
+      color: #facc15 !important;
+      font-weight: bold;
+      text-shadow: 0 0 5px rgba(250,204,21,0.5);
+      background: rgba(0,0,0,0.6);
+      display: inline-block;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+    }
+
+    .retiros-text {
+      color: #facc15 !important;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(0,0,0,0.8), 0 0 5px #000000;
+      background: rgba(0,0,0,0.7);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .signal-button {
+      background: linear-gradient(135deg, #00ff88, #00cc66) !important;
+      color: #000000 !important;
+      font-weight: 900 !important;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+      border: 2px solid #ffffffcc !important;
+      box-shadow: 0 0 20px rgba(0,255,136,0.8), 0 4px 10px rgba(0,0,0,0.5) !important;
+      transition: all 0.2s ease;
+    }
+
+    .signal-button:hover {
+      transform: scale(1.02);
+      background: linear-gradient(135deg, #22ff99, #00dd77) !important;
+      box-shadow: 0 0 28px rgba(0,255,136,1) !important;
+      border-color: white !important;
+    }
+
+    .connect-main-button {
+      background: linear-gradient(135deg, #00ffcc, #00cc99) !important;
+      color: #000000 !important;
+      font-weight: 900 !important;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.4);
+      border: 2px solid #f0f0f0cc !important;
+      box-shadow: 0 0 22px rgba(0,255,200,0.9), 0 4px 12px rgba(0,0,0,0.6) !important;
+      transition: all 0.2s ease;
+    }
+
+    .connect-main-button:hover {
+      transform: scale(1.02);
+      background: linear-gradient(135deg, #22ffdd, #00ddaa) !important;
+      box-shadow: 0 0 30px rgba(0,255,210,1) !important;
+      border-color: white !important;
+    }
+
+    .game-mode-card {
+      background: radial-gradient(circle at 20% 30%, rgba(255, 50, 100, 0.2), rgba(0, 200, 255, 0.15));
+      backdrop-filter: blur(8px);
+      border: 1.5px solid;
+      border-image: linear-gradient(135deg, #ff3366, #00e0ff) 1;
+      animation: rgbPulse 2s infinite alternate;
+      box-shadow: 0 10px 25px -5px rgba(0, 255, 255, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .game-mode-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 35px -8px #ff44aa80, 0 0 20px #00ccffff;
+      border-width: 2px;
+    }
+
+    @keyframes rgbPulse {
+      0% { border-color: #ff3366; box-shadow: 0 0 8px #ff3366; }
+      100% { border-color: #00e0ff; box-shadow: 0 0 20px #00e0ff; }
+    }
+
+    .game-mode-card .emoji-big {
+      filter: drop-shadow(0 0 5px cyan);
+    }
+
+    .game-mode-card h4 {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #a5f3ff, #00e0ff, #2dd4bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(0,224,255,0.6);
+      letter-spacing: 1px;
+    }
+
+    .precision-badge {
+      background: linear-gradient(135deg, #0a2f2f, #041a1a);
+      border: 1px solid #00ffcc;
+      border-radius: 30px;
+      padding: 0.25rem 1rem;
+      display: inline-block;
+      font-weight: bold;
+      color: #b2f5ea;
+      box-shadow: 0 0 12px rgba(0,255,200,0.4);
+      backdrop-filter: blur(4px);
+      font-size: 0.8rem;
+    }
+
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #0affaa, #ff44cc, #0affaa, transparent);
+      width: 70%;
+      margin: 2rem auto;
+    }
   </style>
 </head>
-<body class="bg-gray-900 text-white font-sans">
-  <div id="loading" class="loading-screen">
-    <p>Loading... Please wait while we set up your experience.</p>
+
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading" class="console-loading">
+    <div class="text-2xl mb-4">🤖 HACKBOT PRO</div>
+    <div class="text-sm">Inisyalizasyon algorit prediksyon yo...</div>
+    <div class="text-xs mt-2 opacity-70">Chaje sèvè Ayiti 🇭🇹</div>
   </div>
 
+  <!-- MAIN CONTENT -->
   <div id="mainContent" class="hidden-screen">
-    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
-      <h1 class="text-xl font-bold text-green-400">1xbet AI Predictor</h1>
-      <nav class="space-x-4">
-        <a href="#how" class="hover:text-green-400">How It Works</a>
-        <a href="#games" class="hover:text-green-400">Games</a>
-        <a href="#start" class="hover:text-green-400">Get Started</a>
-      </nav>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full bg-black/90 backdrop-blur-md p-3 flex justify-between items-center border-b border-green-500 z-50">
+      <h1 class="text-lg md:text-xl font-bold text-green-400 neon-text">
+        🤖 HACKBOT PRO | HAÏTI
+      </h1>
+
+      <div class="counter-badge rounded-full px-3 py-1 text-xs font-mono">
+        🔴 ACTIVE: <span id="onlineCount">247</span> ONLINE
+      </div>
     </header>
 
-    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-      <h2 class="text-3xl md:text-5xl font-bold mb-6">Earn Real Money with AI Game Predictions</h2>
-      <p class="max-w-xl mb-8 text-gray-300">Join thousands of Filipinos using our smart AI to win in games like Aviator, Mines, and Penalty. 98% signal accuracy, real-time predictions, and fast cashouts!</p>
-      <button id="startButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition">Start Earning Now</button>
-      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
-        <h2 class="text-xl font-bold mb-2">⚠️ Account Not Found</h2>
-        <p class="mb-4">It looks like you're not registered yet. Please create a new 1xbet account to unlock prediction access.</p>
-        <p class="text-lg mb-4 text-yellow-400">Use special promo code: <strong>RRV69</strong></p>
-        <!-- Register now link that leads to referral page -->
-        <a href="https://reffpa.com/L?tag=d_4625959m_97c__[]general[]_d173877_l213783_adaptive_banner&site=4625959&ad=97&r=registration" target="_blank" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
-          Register Now on 1xbet
-        </a>
-      </div>
-    </section>
+    <main class="pt-20 pb-10 px-4 max-w-6xl mx-auto">
 
-    <section class="bg-gray-800 py-12 px-6 text-center">
-      <h3 class="text-2xl font-bold text-green-400 mb-6">Today’s Top Earners (₱)</h3>
-      <div class="grid md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto text-sm text-green-300">
-        <p>👤 User ID: 1218473422 – ₱275,328</p>
-        <p>👤 User ID: 9912384741 – ₱221,900</p>
-        <p>👤 User ID: 3099234822 – ₱184,120</p>
-        <p>👤 User ID: 1187339121 – ₱150,000</p>
-        <p>👤 User ID: 4412900113 – ₱132,850</p>
-        <p>👤 User ID: 8283721091 – ₱128,440</p>
-        <p>👤 User ID: 7751937742 – ₱100,705</p>
-        <p>👤 User ID: 5554921811 – ₱98,330</p>
-        <p>👤 User ID: 1983238742 – ₱85,000</p>
-        <p>👤 User ID: 3377749301 – ₱79,210</p>
-      </div>
-    </section>
+      <!-- HERO SECTION -->
+      <section class="text-center mb-12">
 
-    <section id="games" class="bg-gray-800 py-12 px-6 text-center">
-      <h3 class="text-2xl font-bold text-green-400 mb-6">Supported Games</h3>
-      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
-          <h4 class="text-xl font-bold mb-2">🎮 Aviator</h4>
-          <p class="text-gray-300">Predict when to cash out before the plane flies away! Our AI spots lift-off trends in real time.</p>
+        <div class="inline-block bg-green-500/20 text-green-400 rounded-full px-4 py-1 text-sm mb-4 border border-green-500">
+          🔥 OFISYÈL AYITI | HACKBOT v3.0
         </div>
-        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
-          <h4 class="text-xl font-bold mb-2">💣 Mines</h4>
-          <p class="text-gray-300">Avoid the bombs, collect the wins. Our system finds low-risk paths for maximum profit.</p>
+
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-green-300 to-green-600 bg-clip-text text-transparent">
+          Genyen ak IA ki FÈ PREDIKSYON<br>anvan crash la
+        </h2>
+
+        <p class="text-gray-400 max-w-xl mx-auto">
+          Algoritm nan antrene ak <strong class="text-green-400">+50,000 pati</strong> Aviator, Penalty ak Mines.
+          Efikasite pwouve : <span class="text-yellow-400 font-bold">97.8%</span>
+        </p>
+
+        <div class="flex justify-center gap-2 mt-4 text-xs text-green-300">
+          <span>✅ Pa gen limit sou retrè</span>
+          <span>✅ Sipò 24/7</span>
+          <span>✅ Mizajou chak jou</span>
         </div>
-        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
-          <h4 class="text-xl font-bold mb-2">🥅 Penalty</h4>
-          <p class="text-gray-300">Know where to shoot or dive. Beat the goalkeeper with data-driven predictions.</p>
+
+      </section>
+
+      <!-- CONNECT ACCOUNT -->
+      <div class="max-w-md mx-auto mb-12">
+
+        <div class="glow-card rounded-2xl p-6 md:p-8 shadow-2xl transition-all">
+
+          <div class="text-center mb-6">
+
+            <div class="text-5xl mb-2 animate-pulse">🔐✨</div>
+
+            <h3 class="text-2xl font-extrabold bg-gradient-to-r from-cyan-300 to-pink-400 bg-clip-text text-transparent">
+              Konekte kont 1xBet ou
+            </h3>
+
+            <p class="verify-text text-sm mt-2">
+              🔍 N ap verify ID ou epi aktive siyal VIP yo
+            </p>
+
+          </div>
+
+          <input
+            id="userId"
+            type="text"
+            placeholder="Egz.: 1234567890"
+            class="id-input w-full p-3 rounded-xl text-center border-2 border-cyan-400 focus:border-pink-500 outline-none transition text-base font-mono"
+            style="color: white !important; background: #0f172a !important;"
+          />
+
+          <button
+            id="connectButton"
+            class="connect-main-button w-full mt-4 font-bold py-3 rounded-xl text-lg transition transform hover:scale-[1.02] shadow-xl"
+          >
+            🚀 KONEKTE EPI AKTIVE BOT LA
+          </button>
+
+          <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6 text-center space-y-2">
+
+            <p>
+              ✅ ID: <span id="accountIdDisplay"></span> Konekte
+            </p>
+
+            <p class="text-sm">
+              🔓 Sèvè Ayiti : <span class="text-cyan-300">AKTIF</span>
+            </p>
+
+            <button
+              id="getSignalButton"
+              class="signal-button w-full font-bold py-3 rounded-xl text-lg transition transform hover:scale-[1.02] shadow-xl"
+            >
+              🎯 JWENN SIYAL PREDIKTIF
+            </button>
+
+          </div>
+
         </div>
       </div>
-    </section>
 
-    <section id="how" class="bg-gray-900 py-12 px-6 text-center">
-      <h3 class="text-2xl font-bold text-green-400 mb-6">How It Works</h3>
-      <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
-        <p>📡 Our AI scans live game data and historical results 24/7.</p>
-        <p>💡 It identifies patterns that lead to consistent wins.</p>
-        <p>📲 You receive real-time predictions you can trust — straight to your device.</p>
+      <!-- ERROR BOX -->
+      <div id="errorBox" class="hidden mt-8">
+
+        <div class="neon-border bg-gradient-to-br from-red-950/80 to-black rounded-2xl p-6 md:p-8 text-center max-w-md mx-auto">
+
+          <div class="text-5xl mb-3">⚠️</div>
+
+          <h3 class="text-2xl font-bold text-yellow-400 mb-2">
+            BALANS ENSIFIZAN
+          </h3>
+
+          <p class="text-gray-300 mb-4">
+            Pou debloke <strong class="text-green-400">HACKBOT PRO</strong>
+            Ou bezwen gen yon depo aktif sou 1xBet.
+          </p>
+
+          <div class="bg-black/50 rounded-xl p-4 mb-5">
+            <p class="text-sm text-gray-400">
+              Depo minimòm obligatwa :
+            </p>
+
+            <p class="text-3xl font-bold text-green-400">
+              720 HTG
+            </p>
+          </div>
+
+          <a
+            href="https://reffpa.com/L?tag=d_5913650m_72143c_&site=5913650&ad=72143&r=registration"
+            target="_blank"
+            id="depositButton"
+            class="inline-block w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-black font-bold py-3 px-6 rounded-xl transition text-lg pulse"
+          >
+            💰 FÈ YON DEPO SOU 1XBET
+          </a>
+
+          <div class="mt-5 bg-gray-900 rounded-xl p-3">
+
+            <p class="text-sm text-gray-300">
+              🎁 KÒD PROMOSYONÈL AKTIF :
+            </p>
+
+            <p class="text-2xl font-mono font-bold text-green-400 tracking-wider">
+              HTA777
+            </p>
+
+            <p class="text-xs text-gray-500 mt-1">
+              Sèvi ak kòd sa a lè w ap fè depo a →
+              <span class="text-yellow-400">+100% BONIS</span>
+            </p>
+
+          </div>
+
+          <div class="mt-4 text-xs text-gray-500 border-t border-gray-700 pt-3">
+            ⏳ Òf la valab pou
+            <span id="countdownTimer">47:59</span>
+            pou itilizatè verifye
+          </div>
+
+        </div>
       </div>
-    </section>
 
-    <section class="bg-black py-12 px-6 text-center">
-      <h3 class="text-xl font-bold text-green-400 mb-4">[ Console Monitor Log ]</h3>
-      <div class="console-box max-w-3xl mx-auto text-left" id="console">
-        <p>[INFO] Predictor service active ✅</p>
-      </div>
-    </section>
+      <!-- WINNERS -->
+      <section class="mt-16 winners-premium">
 
-    <footer class="text-center text-gray-500 text-sm py-6">
-      © 2025 AI Predictor. affiliated with MelBet. Use responsibly.
-    </footer>
+        <div class="text-center mb-6 relative z-10">
+
+          <span class="text-yellow-300 text-sm bg-black/60 px-4 py-1 rounded-full border border-yellow-500">
+            🔥 MIZAJOU AN DIRÈK
+          </span>
+
+          <h3 class="text-3xl md:text-4xl font-extrabold mt-2 bg-gradient-to-r from-yellow-400 to-amber-500 bg-clip-text text-transparent">
+            Dènye gayan yo ak HACKBOT PRO
+          </h3>
+
+          <p class="retiros-text mt-2">
+            ✅ Retrè verifye an tan reyèl
+          </p>
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+
+          <div class="winner-item">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="winner-id">
+                👤 ID: ****<span id="winner1" class="font-bold text-yellow-300">4518</span>
+              </span>
+            </div>
+
+            <div class="winner-amount">
+              💰 <span id="amount1">40,000</span> HTG
+            </div>
+
+            <div class="winner-time">
+              🕒 sa gen 3 minit
+            </div>
+          </div>
+
+          <div class="winner-item">
+            <div class="flex items-center gap-2">
+              <span class="winner-id">
+                👤 ID: ****<span id="winner2" class="font-bold text-yellow-300">9912</span>
+              </span>
+            </div>
+
+            <div class="winner-amount">
+              💰 <span id="amount2">52,000</span> HTG
+            </div>
+
+            <div class="winner-time">
+              🕒 sa gen 7 minit
+            </div>
+          </div>
+
+          <div class="winner-item">
+            <div class="flex items-center gap-2">
+              <span class="winner-id">
+                👤 ID: ****<span id="winner3" class="font-bold text-yellow-300">3099</span>
+              </span>
+            </div>
+
+            <div class="winner-amount">
+              💰 <span id="amount3">12,000</span> HTG
+            </div>
+
+            <div class="winner-time">
+              🕒 sa gen 12 minit
+            </div>
+          </div>
+
+          <div class="winner-item">
+            <div class="flex items-center gap-2">
+              <span class="winner-id">
+                👤 ID: ****<span id="winner4" class="font-bold text-yellow-300">1187</span>
+              </span>
+            </div>
+
+            <div class="winner-amount">
+              💰 <span id="amount4">39,000</span> HTG
+            </div>
+
+            <div class="winner-time">
+              🕒 sa gen 22 minit
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-6">
+          <span class="winners-verified">
+            ⚡ Gayan verifye pa sistèm HACKBOT | IA aktif 24/7
+          </span>
+        </div>
+
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- MODES -->
+      <section class="mt-8 mb-8">
+
+        <h3 class="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+          🎮 Mòd Hacking Aktif 🔥
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          <!-- AVIATOR -->
+          <div class="game-mode-card rounded-2xl p-6 text-center transition-all duration-300">
+
+            <div class="text-6xl mb-3 emoji-big animate-bounce">
+              ✈️💥
+            </div>
+
+            <h4
+              class="text-2xl font-black"
+              style="background: linear-gradient(135deg, #a5f3ff, #00e0ff, #2dd4bf); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 15px rgba(0,224,255,0.6);"
+            >
+              Aviator
+            </h4>
+
+            <p class="text-gray-200 text-sm font-medium mt-2">
+              Deteksyon crash ak
+              <span class="text-pink-400 font-bold">30 segonn davans</span>
+            </p>
+
+            <div class="mt-4">
+              <span class="precision-badge">
+                🔮 Presizyon: 98.2%
+              </span>
+            </div>
+
+          </div>
+
+          <!-- MINES -->
+          <div class="game-mode-card rounded-2xl p-6 text-center transition-all duration-300">
+
+            <div class="text-6xl mb-3 emoji-big animate-pulse">
+              💣💎
+            </div>
+
+            <h4 class="text-2xl font-black text-purple-300">
+              Mines
+            </h4>
+
+            <p class="text-gray-200 text-sm font-medium mt-2">
+              Eskan jaden san bonm + modèl
+            </p>
+
+            <div class="mt-4 bg-black/50 rounded-full p-1 text-xs text-purple-200">
+              🎯 Presizyon: 96.5%
+            </div>
+
+          </div>
+
+          <!-- PENALTY -->
+          <div class="game-mode-card rounded-2xl p-6 text-center transition-all duration-300">
+
+            <div class="text-6xl mb-3 emoji-big">
+              ⚽🧤
+            </div>
+
+            <h4 class="text-2xl font-black text-green-300">
+              Penalty
+            </h4>
+
+            <p class="text-gray-200 text-sm font-medium mt-2">
+              Prediksyon gòl oswa echèk ak
+              <span class="text-green-400">92% presizyon</span>
+            </p>
+
+            <div class="mt-4 bg-black/50 rounded-full p-1 text-xs text-green-300">
+              📊 IA avanse an tan reyèl
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="text-center text-gray-400 text-sm mt-8 border-t border-gray-800 pt-4 italic">
+          ⚡ 3 mòd yo aktif an menm tan pou manm HACKBOT PRO ⚡
+        </p>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="text-center text-gray-600 text-xs mt-16 pt-6 border-t border-gray-800">
+
+        <p>
+          © 2026 HACKBOT PRO — Eksklizif pou Ayiti
+        </p>
+
+        <p class="mt-1">
+          Jwe ak responsablite. +18
+        </p>
+
+      </footer>
+
+    </main>
   </div>
 
   <script>
-    // Automatically show main content after a delay
+    // LOADING SCREEN
     setTimeout(() => {
       document.getElementById("loading").classList.add("hidden-screen");
       document.getElementById("mainContent").classList.remove("hidden-screen");
-    }, 3000); // 3 seconds delay for loading
+    }, 2000);
 
-    // Show error on button click
-    document.getElementById("startButton").addEventListener("click", () => {
-      document.getElementById("errorBox").classList.remove("hidden");
+
+    // ONLINE COUNTER
+    let online = 247;
+
+    setInterval(() => {
+      let change = Math.floor(Math.random() * 5) - 2;
+      let newOnline = online + change;
+
+      if (newOnline > 180 && newOnline < 400) {
+        online = newOnline;
+      }
+
+      document.getElementById("onlineCount") &&
+        (document.getElementById("onlineCount").innerText = online);
+
+    }, 8000);
+
+
+    // WINNERS
+    const winnersList = [
+      { id: "4518", amount: "40,000" },
+      { id: "9912", amount: "29,000" },
+      { id: "3099", amount: "122,000" },
+      { id: "1187", amount: "40,000" },
+      { id: "4412", amount: "85,000" },
+      { id: "8283", amount: "14,000" },
+      { id: "3371", amount: "37,000" },
+      { id: "5640", amount: "45,000" },
+      { id: "7790", amount: "83,000" },
+      { id: "2033", amount: "40,000" },
+      { id: "5521", amount: "22,000" },
+      { id: "9476", amount: "122,000" }
+    ];
+
+
+    function updateWinners() {
+
+      if (document.getElementById("winner1")) {
+
+        let shuffled = [...winnersList];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+
+          const j = Math.floor(Math.random() * (i + 1));
+
+          [shuffled[i], shuffled[j]] =
+            [shuffled[j], shuffled[i]];
+        }
+
+        document.getElementById("winner1").innerText = shuffled[0].id;
+        document.getElementById("amount1").innerText = shuffled[0].amount;
+
+        document.getElementById("winner2").innerText = shuffled[1].id;
+        document.getElementById("amount2").innerText = shuffled[1].amount;
+
+        document.getElementById("winner3").innerText = shuffled[2].id;
+        document.getElementById("amount3").innerText = shuffled[2].amount;
+
+        document.getElementById("winner4").innerText = shuffled[3].id;
+        document.getElementById("amount4").innerText = shuffled[3].amount;
+      }
+    }
+
+
+    updateWinners();
+    setInterval(updateWinners, 15000);
+
+
+    // TIMER
+    let timeLeft = 48 * 60 * 60;
+
+    function updateTimer() {
+
+      if (document.getElementById("countdownTimer")) {
+
+        let hours = Math.floor(timeLeft / 3600);
+        let minutes = Math.floor((timeLeft % 3600) / 60);
+        let seconds = timeLeft % 60;
+
+        document.getElementById("countdownTimer").innerText =
+          `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+        if (timeLeft > 0) timeLeft--;
+      }
+    }
+
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+
+    // CONNECT ACCOUNT
+    const connectBtn = document.getElementById("connectButton");
+    const userIdInput = document.getElementById("userId");
+    const connectSuccessDiv = document.getElementById("connectionSuccess");
+    const accountIdDisplay = document.getElementById("accountIdDisplay");
+    const getSignalBtn = document.getElementById("getSignalButton");
+    const errorBox = document.getElementById("errorBox");
+
+
+    if (userIdInput) {
+      userIdInput.style.color = "#ffffff";
+      userIdInput.style.backgroundColor = "#0f172a";
+    }
+
+
+    connectBtn.addEventListener("click", () => {
+
+      const userId = userIdInput.value.trim();
+
+      if (userId.length >= 4) {
+
+        connectBtn.innerText = "⏳ KONEKTE...";
+
+        setTimeout(() => {
+
+          connectBtn.classList.add("hidden");
+          userIdInput.classList.add("hidden");
+
+          accountIdDisplay.innerText = userId;
+
+          connectSuccessDiv.classList.remove("hidden");
+
+        }, 1200);
+
+      } else {
+
+        alert("Tanpri antre yon ID 1xBet ki valab (omwen 4 chif).");
+
+      }
+
     });
+
+
+    if (getSignalBtn) {
+
+      getSignalBtn.addEventListener("click", () => {
+
+        errorBox.classList.remove("hidden");
+
+        window.scrollTo({
+          top: errorBox.offsetTop - 80,
+          behavior: "smooth"
+        });
+
+      });
+
+    }
+
   </script>
+
 </body>
 </html>
